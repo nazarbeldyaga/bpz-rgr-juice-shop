@@ -7,6 +7,8 @@ rules:
       - pattern-either:
           - pattern: '$M.findOne({ ..., where: { id }, ... })'
           - pattern: '$M.findByPk(id)'
+      # якщо в запиті є власник, то все добре
+      - pattern-not: '$M.findOne({ ..., where: { ..., UserId: $U, ... }, ... })'
 
   - id: jwt-no-algorithm
     languages: [typescript]

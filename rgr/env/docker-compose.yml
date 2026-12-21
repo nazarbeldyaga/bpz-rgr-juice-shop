@@ -8,11 +8,20 @@ services:
     mem_limit: 1g
     pids_limit: 256
     restart: "no"
+  target-fixed:                     # та сама версія, але з нашими виправленнями
+    build: {context: ../.., dockerfile: rgr/env/Dockerfile}
+    image: bpz-rgr-fixed
+    networks: [isolated]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    pids_limit: 256
+    restart: "no"
   proxy:
     image: nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de
-    depends_on: [target]
+    depends_on: [target, target-fixed]
     networks: [isolated, edge]
-    ports: ["127.0.0.1:3000:8080"]  # доступ тільки з власного комп'ютера
+    ports: ["127.0.0.1:3000:8080", "127.0.0.1:3001:8081"]  # доступ тільки з власного комп'ютера
     volumes: ["./nginx.conf:/etc/nginx/conf.d/default.conf:ro"]
     restart: "no"
 networks:

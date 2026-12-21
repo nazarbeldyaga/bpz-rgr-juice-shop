@@ -1,0 +1,194 @@
+▶ виправлення РГР
+  ✖ T-01: вхід з sql-ін'єкцією відхиляється (22.121644ms)
+  ✖ T-02: реєстрація не дає роль admin (22.557008ms)
+  ✖ T-05: чужий кошик недоступний, свій доступний (30.141011ms)
+  ✖ T-07: зміну пароля без поточного відхилено (21.138294ms)
+  ✖ T-07: підроблений хеш у токені не допомагає (20.797173ms)
+  ✖ T-20: зміна товару без входу відхилена (19.654046ms)
+  ✖ T-20: покупець не може змінити товар, а адмін може (21.012853ms)
+  ✖ T-21: звичайний покупець не отримує список користувачів (19.035946ms)
+  ✖ T-21: authentication-details віддається тільки адміну (16.291937ms)
+  ✖ T-21: покупець не може дивитись користувачів за номером (17.746673ms)
+✖ виправлення РГР (763.288055ms)
+ℹ tests 10
+ℹ suites 1
+ℹ pass 0
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2322.312878
+
+✖ failing tests:
+
+test at test/rgr/regression.test.ts:2:1940
+✖ T-01: вхід з sql-ін'єкцією відхиляється (22.121644ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 401
+  
+      at TestContext.<anonymous> (/app/test/rgr/regression.test.ts:36:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1935:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 401,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rgr/regression.test.ts:2:2316
+✖ T-02: реєстрація не дає роль admin (22.557008ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+  
+  'admin'
+      at TestContext.<anonymous> (/app/test/rgr/regression.test.ts:42:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'admin',
+    expected: 'admin',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/rgr/regression.test.ts:2:2731
+✖ T-05: чужий кошик недоступний, свій доступний (30.141011ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to: 200
+      at TestContext.<anonymous> (/app/test/rgr/regression.test.ts:48:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 200,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/rgr/regression.test.ts:2:3322
+✖ T-07: зміну пароля без поточного відхилено (21.138294ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 401
+  
+      at TestContext.<anonymous> (/app/test/rgr/regression.test.ts:56:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 401,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rgr/regression.test.ts:2:3797
+✖ T-07: підроблений хеш у токені не допомагає (20.797173ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 401
+  
+      at TestContext.<anonymous> (/app/test/rgr/regression.test.ts:64:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 401,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rgr/regression.test.ts:2:4404
+✖ T-20: зміна товару без входу відхилена (19.654046ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to: 200
+      at TestContext.<anonymous> (/app/test/rgr/regression.test.ts:69:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 200,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/rgr/regression.test.ts:2:4774
+✖ T-20: покупець не може змінити товар, а адмін може (21.012853ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 403
+  
+      at TestContext.<anonymous> (/app/test/rgr/regression.test.ts:74:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rgr/regression.test.ts:2:5419
+✖ T-21: звичайний покупець не отримує список користувачів (19.035946ms)
+  AssertionError [ERR_ASSERTION]: очікувався 401 або 403, отримано 200
+      at TestContext.<anonymous> (/app/test/rgr/regression.test.ts:82:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/rgr/regression.test.ts:2:6083
+✖ T-21: authentication-details віддається тільки адміну (16.291937ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 403
+  
+      at TestContext.<anonymous> (/app/test/rgr/regression.test.ts:87:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rgr/regression.test.ts:2:6649
+✖ T-21: покупець не може дивитись користувачів за номером (17.746673ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 403
+  
+      at TestContext.<anonymous> (/app/test/rgr/regression.test.ts:94:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
