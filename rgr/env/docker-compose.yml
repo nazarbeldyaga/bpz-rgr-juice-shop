@@ -1,0 +1,20 @@
+name: bpz-rgr
+services:
+  target:
+    image: bkimminich/juice-shop:v20.5.0@sha256:c9fee339f833aafdcd7da115c9b99409f2766de5e2882f0267838efafbfedd09
+    networks: [isolated]            # лише внутрішня мережа, без шлюзу назовні
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    pids_limit: 256
+    restart: "no"
+  proxy:
+    image: nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de
+    depends_on: [target]
+    networks: [isolated, edge]
+    ports: ["127.0.0.1:3000:8080"]  # доступ тільки з власного комп'ютера
+    volumes: ["./nginx.conf:/etc/nginx/conf.d/default.conf:ro"]
+    restart: "no"
+networks:
+  isolated: {internal: true}
+  edge: {}
