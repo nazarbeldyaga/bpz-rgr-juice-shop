@@ -1,0 +1,21 @@
+rules:
+  - id: no-owner-check
+    languages: [typescript]
+    severity: ERROR
+    message: шукаємо по id але не перевіряємо чий це запис
+    patterns:
+      - pattern-either:
+          - pattern: '$M.findOne({ ..., where: { id }, ... })'
+          - pattern: '$M.findByPk(id)'
+
+  - id: jwt-no-algorithm
+    languages: [typescript]
+    severity: ERROR
+    message: не вказано алгоритм для jwt
+    pattern: 'expressJwt(({ secret: publicKey }) as any)'
+
+  - id: md5-password
+    languages: [typescript]
+    severity: ERROR
+    message: паролі хешуються через md5
+    pattern: crypto.createHash("md5")
