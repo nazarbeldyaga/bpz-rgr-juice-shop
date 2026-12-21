@@ -27,9 +27,9 @@ before(async () => {
 }, { timeout: 60000 })
 
 void describe("виправлення РГР", () => {
-  void it("T-01: вхід з sql-ін\u0027єкцією відхиляється", async () => {
+  void it("T-01: вхід з sql-ін'єкцією відхиляється", async () => {
     const res = await request(app).post("/rest/user/login").set(json)
-      .send({ email: "\u0027 OR true--", password: "x" })
+      .send({ email: "' OR true--", password: "x" })
     assert.equal(res.status, 401)
   })
 
